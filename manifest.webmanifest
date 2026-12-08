@@ -1,0 +1,19 @@
+{
+  "name": "זמן פנוי",
+  "short_name": "זמן פנוי",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#213c34",
+  "background_color": "#f7f8f4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

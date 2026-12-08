@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#213c34">
+<meta name="description" content="אוסף אישי של טיולים, מסעדות, הופעות ופסטיבלים בארץ">
+<title>זמן פנוי</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="shell bar"><a class="brand" href="./"><img src="icon.svg" alt="">זמן פנוי</a><button class="primary" data-add>＋ שמירה חדשה</button></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="headline">
+<div class="hero-copy"><h1 id="headline">מה בא לך לעשות?</h1><p>הטיולים, המקומות והאירועים ששמרת בארץ.</p>
+<form id="search-form" role="search"><label class="sr-only" for="query">חיפוש באוסף</label><input type="search" id="query" placeholder="למשל: פריחה בעמק יזרעאל"><button type="submit">חיפוש</button></form>
+</div>
+</section>
+<section class="topics" aria-labelledby="topics-title"><div class="section-head"><h2 id="topics-title">קטגוריות</h2><button id="all" class="quiet" aria-pressed="true">כל הפרסומים</button></div><nav id="categories" aria-label="קטגוריות"></nav></section>
+<section class="collection" aria-labelledby="results-title">
+<div class="section-head"><h2 id="results-title">הפרסומים שלי</h2><span id="count" aria-live="polite"></span></div>
+<div class="filters">
+<label>אזור<select id="region-filter"></select></label>
+<label>פעילות<select id="activity-filter"></select></label>
+<label>תאריך<select id="date-filter"><option value="">כל התאריכים</option><option value="weekend">בסוף השבוע</option><option value="range">בחירת תאריכים</option></select></label>
+<button id="clear" class="quiet" hidden>איפוס סינון</button>
+</div>
+<div class="range" id="range" hidden><label>מתאריך<input type="date" id="from"></label><label>עד תאריך<input type="date" id="to"></label></div>
+<div id="results"></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="entry">
+<div class="section-head"><h2 id="editor-title">שמירה חדשה</h2><button type="button" class="quiet close" data-close="editor" aria-label="סגירה">×</button></div>
+<label>קישור לפרסום<input id="url" type="text" inputmode="url" dir="ltr" maxlength="3000" placeholder="https://"></label>
+<label>טקסט מהפרסום או הערה<textarea id="body" rows="4" maxlength="15000" placeholder="אפשר להדביק כאן טקסט מפוסט או מכתבה"></textarea></label>
+<label>צילום מסך<input id="photo" type="file" accept="image/*"></label>
+<div id="attachment" hidden><img id="attachment-preview" alt="צילום המסך המצורף"><button type="button" id="remove-photo" class="quiet">הסרת צילום</button></div>
+<div class="suggest"><button type="button" id="suggest" class="secondary">הציעי לי קטלוג</button><p class="hint">ההצעות מבוססות על הטקסט הזמין, כולל טקסט שזוהה בצילום. אפשר לערוך כל שדה.</p></div>
+<div id="suggest-status" class="hint" role="status"></div>
+<label>כותרת<input id="title" maxlength="140" placeholder="למשל: פריחה ליד מגידו"></label>
+<div class="fields">
+<label>קטגוריה<select id="category"></select></label>
+<label>אזור<select id="region"></select></label>
+<label>יישוב או מקום<input id="place" maxlength="100"></label>
+<label>תאריך האירוע<input id="event-date" type="date"></label>
+</div>
+<label>תגיות<input id="tags" maxlength="400" placeholder="למשל: פריחה, זרימה, תצפית"></label>
+<p id="editor-error" class="error" role="alert" hidden></p>
+<div class="actions"><button type="submit" class="primary">שמירה</button><button type="button" class="quiet" data-close="editor">ביטול</button></div>
+</form>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-title"><div class="section-head"><h2 id="share-title">שיתוף פרסום</h2><button class="quiet close" data-close="share-dialog" aria-label="סגירה">×</button></div><label>הטקסט לשיתוף<textarea id="share-text" readonly rows="5"></textarea></label><div class="actions"><button class="primary" id="copy-share">העתקת הטקסט</button><a class="secondary" id="download-share" download hidden>הורדת צילום המסך</a></div><p id="share-status" class="hint" role="status"></p></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">למחוק את הפרסום?</h2><p id="delete-name"></p><form method="dialog" class="actions"><button class="quiet" value="cancel" autofocus>ביטול</button><button class="danger" value="delete">מחיקה</button></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>
