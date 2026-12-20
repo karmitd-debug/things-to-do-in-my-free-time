@@ -117,3 +117,17 @@ export function validUrl(text) {
     return ['https:','http:'].includes(value.protocol) && value.hostname.includes('.') && !value.username && !value.password ? value.href : null;
   } catch {return null;}
 }
+
+export function sharedDraft(hash) {
+  const fields = new URLSearchParams(hash.replace(/^#/u,''));
+  if (fields.get('share') !== '1') return null;
+
+  const text = (fields.get('text') || '').trim();
+  const explicitUrl = (fields.get('url') || '').trim();
+  const embeddedUrl = text.match(/https?:\/\/[^\s<>"\u200e\u200f\u202a-\u202e\u2066-\u2069]+/iu)?.[0].replace(/[.,!?;:)\]]+$/u,'') || '';
+  const url = validUrl(explicitUrl) || validUrl(embeddedUrl) || '';
+  const remainingText = url && validUrl(embeddedUrl) === url ? text.replace(embeddedUrl,'').trim() : text;
+  const body = /^[\p{P}\s]*$/u.test(remainingText) ? '' : remainingText;
+  const title = (fields.get('title') || '').trim();
+  return {url:url.slice(0,3000), body:body.slice(0,15000), title:title.slice(0,140)};
+}

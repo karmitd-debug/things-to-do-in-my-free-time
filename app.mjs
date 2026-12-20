@@ -1,4 +1,4 @@
-import {activities,categories,regions,isMatch,suggestions,validUrl,weekend} from './catalog.mjs';
+import {activities,categories,regions,isMatch,sharedDraft,suggestions,validUrl,weekend} from './catalog.mjs';
 
 const $ = id => document.getElementById(id);
 const state = {items:[], category:'', image:null, ocr:'', editing:null, opening:0, attachmentRequest:0, pendingImage:false, saving:false, deleteId:null};
@@ -246,6 +246,23 @@ function applySuggestions(fields, includeTitle = true) {
   }
   if (!$('tags').value.trim()) $('tags').value = fields.tags.join(', ');
 }
+function openSharedDraft() {
+  if ($('editor').open || state.saving) return;
+  const draft = sharedDraft(window.location.hash);
+  if (!draft) return;
+  history.replaceState(history.state,'',window.location.pathname+window.location.search);
+  if (!draft.url && !draft.body) {
+    toast('לא התקבל קישור או טקסט. נסי לשתף את הקישור מהפרסום.');
+    return;
+  }
+  openEditor();
+  $('editor-title').textContent = 'שמירה משיתוף';
+  $('url').value = draft.url;
+  $('body').value = draft.body;
+  $('title').value = draft.title;
+  $('category').value = '';
+  applySuggestions(suggestions([draft.title,draft.body].filter(Boolean).join('\n'),draft.url));
+}
 async function suggest() {
   if (state.pendingImage) {editorError('צילום המסך עדיין נטען. נסי שוב בעוד רגע.');return;}
   editorError('');
@@ -303,7 +320,7 @@ async function save(event) {
     await reload();
     toast('הפרסום נשמר');
   } catch {editorError('השמירה לא הצליחה. אפשר לנסות שוב.');}
-  finally {state.saving = false;submit.disabled = false;}
+  finally {state.saving = false;submit.disabled = false;openSharedDraft();}
 }
 let shareUrl;
 async function share(item) {
@@ -390,5 +407,8 @@ document.addEventListener('click',event => {
   }
 });
 reload().catch(() => {render();toast('אחסון מקומי אינו זמין בדפדפן הזה.');});
+window.addEventListener('hashchange',openSharedDraft);
+$('editor').addEventListener('close',openSharedDraft);
+openSharedDraft();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
